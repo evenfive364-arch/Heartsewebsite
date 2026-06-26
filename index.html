@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>H.E.A.R.T.S. Charitable Trust</title>
+  <link rel="icon" type="image/png" href="hearts-logo.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:#F7F3EE;color:#1C1C1A;font-family:'Manrope',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    img{display:block;max-width:100%}
+    a{text-decoration:none;color:inherit}
+    [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+    [data-reveal][data-vis]{opacity:1;transform:none}
+    [data-d="1"]{transition-delay:.15s}[data-d="2"]{transition-delay:.3s}[data-d="3"]{transition-delay:.45s}
+    .nav-s{background:rgba(253,250,246,.97)!important;backdrop-filter:blur(20px)!important;padding-top:14px!important;padding-bottom:14px!important;box-shadow:0 1px 0 rgba(0,0,0,.07)!important}
+    .nav-s .ln{color:#1C1C1A!important}.nav-s .ls{color:#9B8B7B!important}.nav-s .na{color:#7A7060!important}.nav-s .bl{background:#1C1C1A!important}
+    .na:hover{color:white!important;opacity:1!important;font-weight:700!important;letter-spacing:.06em!important;transform:scale(1.08);transition:all .2s ease!important}.nav-s .na:hover{color:#1C1C1A!important;font-weight:700!important}
+    .mm{display:none;position:fixed;inset:0;z-index:998;background:#FDFAF6;flex-direction:column;align-items:center;justify-content:center;gap:40px}
+    .mm.open{display:flex}.mm a{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:400;color:#1C1C1A;transition:color .2s}.mm a:hover{color:#B07845}
+    .ib{overflow:hidden}.ib img{transition:transform .9s ease}.ib:hover img{transform:scale(1.05)!important}
+    .btn-dk:hover{background:#A36035!important}.btn-ol:hover{background:rgba(255,255,255,.2)!important;border-color:rgba(255,255,255,.75)!important}
+    .btn-gh:hover{color:white!important;border-color:rgba(255,255,255,.6)!important}
+    .la:hover{letter-spacing:.22em!important;color:#C4824A!important}
+    @keyframes hZ{from{transform:scale(1.07)}to{transform:scale(1)}}
+    @keyframes fU{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+    @media(max-width:900px){
+      .nl{display:none!important}.nb{display:flex!important}
+      .tc{flex-direction:column!important}
+      .cw{padding-left:24px!important;padding-right:24px!important}
+      .hcp{padding:0 24px 72px!important}
+      .isp{flex-wrap:wrap!important;height:auto!important}.isp>div{flex:0 0 50%!important;height:220px!important}
+      .ftc{flex-direction:column!important;gap:40px!important}
+      .sp{padding:80px 0!important}
+    }
+    @media(max-width:560px){.isp>div{flex:0 0 100%!important}}
+  
+    /* Dropdowns */
+    .dd{position:relative;display:flex;align-items:center;}
+    .dd::after{content:'';position:absolute;top:100%;left:0;right:0;height:14px;}
+    .dd-menu{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(-6px);min-width:210px;background:#FDFAF6;border:1px solid #EDE4D8;padding:8px 0;z-index:200;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,transform .2s ease,visibility .2s;box-shadow:0 8px 32px rgba(0,0,0,.08);}
+    .dd:hover .dd-menu{opacity:1;visibility:visible;pointer-events:all;transform:translateX(-50%) translateY(0);}
+    .dd-menu a{display:block;padding:11px 22px;font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#5A524A;transition:all .18s;border-left:2px solid transparent;}
+    .dd-menu a:hover{color:#C4824A;border-left-color:#C4824A;padding-left:28px;background:#F7F3EE;}
+    .dd-arr{font-size:5px;margin-left:2px;display:inline-block;transition:transform .2s;opacity:.3;}
+    .dd:hover .dd-arr{transform:rotate(180deg);}
+    .koha-btn:hover{background:#A36035!important;}
+        
+    /* ===== FULL MOBILE OVERRIDES ===== */
+    @media(max-width:768px){
+      /* NAV */
+      .koha-btn{display:none!important;}
+      #hn-nav{padding:12px 16px!important;}
+      .hearts-logo-img{height:32px!important;}
+      .hearts-wordmark{font-size:20px!important;}
+      .hearts-subtitle{font-size:6px!important;letter-spacing:.14em!important;}
+      .nl{display:none!important;}
+      .nb{display:flex!important;}
+
+      /* MOBILE MENU */
+      .mm a{font-size:26px!important;}
+
+      /* HERO */
+      .hcp{padding:0 20px 60px!important;}
+      #ss-prev,#ss-next{display:none!important;}
+      #ss-dots{right:50%!important;transform:translateX(50%)!important;bottom:20px!important;}
+      .hero-btns{flex-direction:column!important;gap:10px!important;}
+      .hero-btns a{width:100%!important;justify-content:center!important;box-sizing:border-box!important;}
+
+      /* ALL SPLIT LAYOUTS */
+      .tc{flex-direction:column!important;}
+      .tc>div,.tc>section,.tc>a{min-height:auto!important;width:100%!important;}
+
+      /* SECTION PADDING */
+      .sp,.cw{padding-left:20px!important;padding-right:20px!important;}
+      section[style*="padding:120px"]{padding:60px 0!important;}
+      section[style*="padding:100px"]{padding:52px 0!important;}
+      section[style*="padding:80px"]{padding:48px 0!important;}
+
+      /* GAPS */
+      [style*="gap:80px"]{gap:32px!important;}
+      [style*="gap:72px"]{gap:28px!important;}
+
+      /* CONTENT PANELS that have large side padding */
+      [style*="padding:100px 80px"]{padding:40px 24px!important;}
+      [style*="padding:64px 60px"]{padding:36px 24px!important;}
+      [style*="padding:64px 64px"]{padding:36px 24px!important;}
+      [style*="padding:52px 48px"]{padding:36px 24px!important;}
+      [style*="padding:72px 64px"]{padding:36px 24px!important;}
+      [style*="padding:56px 52px"]{padding:36px 24px!important;}
+      [style*="padding:56px 56px"]{padding:36px 24px!important;}
+      [style*="padding:48px 40px"]{padding:32px 20px!important;}
+
+      /* IMAGE STRIP */
+      .isp{flex-direction:column!important;height:auto!important;}
+      .isp>div{width:100%!important;height:240px!important;flex:none!important;}
+
+      /* GRIDS */
+      .tg,.pg,.vg{grid-template-columns:1fr!important;}
+      [style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important;}
+      [style*="grid-column:1/-1"]{grid-column:1!important;}
+
+      /* IMAGE MIN HEIGHTS in split layouts */
+      [style*="min-height:480px"]{min-height:260px!important;}
+      [style*="min-height:500px"]{min-height:260px!important;}
+      [style*="min-height:420px"]{min-height:240px!important;}
+      [style*="min-height:560px"]{min-height:280px!important;}
+
+      /* GALLERY */
+      .gmc{column-count:2!important;}
+
+      /* FOOTER */
+      .ftc{flex-direction:column!important;gap:32px!important;}
+      footer .ftc>div{flex:none!important;width:100%!important;}
+
+      /* VIDEO */
+      .vg{grid-template-columns:1fr!important;}
+
+      /* FORMS */
+      input,select,textarea{font-size:16px!important;} /* prevents iOS zoom */
+
+      /* QUOTE SECTION */
+      [style*="max-width:860px"]{padding:0 24px!important;}
+      [style*="max-width:960px"]{padding:0 24px!important;}
+
+      /* TESTIMONIAL FULL-WIDTH DARK CARD */
+      .tc>div[style*="flex-direction:row"]{flex-direction:column!important;}
+
+      /* HIDE large decorative numbers */
+      [style*="font-size:80px;font-weight:300;color:rgba(255,255,255"]{display:none!important;}
+
+      /* HERO HEADING */
+      .hcp h1{font-size:clamp(36px,10vw,52px)!important;line-height:1.1!important;}
+    }
+    @media(max-width:480px){
+      .gmc{column-count:1!important;}
+      .isp>div{height:200px!important;}
+      .hearts-wordmark{font-size:18px!important;}
+      .mm a{font-size:22px!important;}
+    }
+    </style>
+  </helmet>
+
+<!-- NAV -->
+<nav id="hn-nav" style="position:fixed;top:0;left:0;right:0;z-index:1000;padding:22px 56px 22px 20px;display:flex;align-items:center;justify-content:space-between;transition:all .4s ease;">
+  <a href="index.html" style="display:flex;flex-direction:row;align-items:center;gap:0px;">
+    <img src="hearts-logo.png" alt="" class="hearts-logo-img" style="height:48px;width:auto;flex-shrink:0;"/>
+    <div style="display:flex;flex-direction:column;gap:3px;align-items:center;padding-right:28px;">
+      <span class="ln hearts-wordmark" style="font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:500;letter-spacing:.07em;color:white;transition:color .4s;">H.E.A.R.T.S.</span>
+      <span class="ls hearts-subtitle" style="font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.45);transition:color .4s;">Charitable Trust</span>
+    </div>
+  </a>
+  <div class="nl" style="display:flex;align-items:center;gap:32px;">
+    <div class="dd"><span class="na dd-label" style="font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8);cursor:pointer;display:inline-flex;align-items:center;gap:3px;transition:all .3s;">About<span class="dd-arr">▾</span></span><div class="dd-menu"><a href="mission.html">Our Mission</a><a href="about.html">About &amp; Values</a><a href="team.html">Our Team &amp; Horses</a><a href="gallery.html">Gallery</a></div></div>
+    <div class="dd"><span class="na dd-label" style="font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8);cursor:pointer;display:inline-flex;align-items:center;gap:3px;transition:all .3s;">Our Work<span class="dd-arr">▾</span></span><div class="dd-menu"><a href="services.html">Services</a><a href="programs.html">Programs</a></div></div>
+    <a href="testimonials.html" class="na" style="font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8);transition:all .3s;">Testimonials</a>
+    <div class="dd"><span class="na dd-label" style="font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8);cursor:pointer;display:inline-flex;align-items:center;gap:3px;transition:all .3s;">Get Involved<span class="dd-arr">▾</span></span><div class="dd-menu"><a href="get-involved.html">Volunteering</a><a href="get-involved.html#research">Research</a></div></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:14px;"><a href="get-involved.html#koha" class="koha-btn" style="background:#C4824A;color:white;padding:9px 20px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;transition:background .2s;display:inline-flex;align-items:center;">Koha ●</a><button id="hn-burger" class="nb" aria-label="Menu" style="display:none;flex-direction:column;gap:6px;background:none;border:none;cursor:pointer;padding:4px;"><span class="bl" style="display:block;width:26px;height:1px;background:white;transition:all .3s;"></span><span class="bl" style="display:block;width:18px;height:1px;background:white;transition:all .3s;"></span></button></div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="hn-mm" class="mm">
+  <button id="hn-close" style="position:absolute;top:28px;right:32px;background:none;border:none;font-size:28px;color:#9B8B7B;cursor:pointer;line-height:1;">✕</button>
+  <a href="index.html">Welcome</a>
+  <a href="mission.html">Our Mission</a>
+  <a href="about.html">About &amp; Values</a>
+  <a href="team.html">Our Team &amp; Horses</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="services.html">Services</a>
+  <a href="programs.html">Programs</a>
+  <a href="testimonials.html">Testimonials</a>
+  <a href="get-involved.html">Get Involved</a>
+  <a href="get-involved.html#koha" style="background:#C4824A;color:white!important;padding:12px 36px;font-size:10px;font-weight:600;letter-spacing:.18em;font-family:'Manrope',sans-serif;text-transform:uppercase;display:inline-block;">Koha ●</a>
+</div>
+
+<!-- HERO SLIDESHOW -->
+<section id="hero-ss" style="position:relative;height:100vh;min-height:640px;overflow:hidden;">
+
+  <!-- SLIDES -->
+  <div id="ss-track" style="position:absolute;inset:0;">
+    <div class="ss-slide" style="position:absolute;inset:0;opacity:1;transition:opacity 1.2s ease;">
+      <img src="https://images.squarespace-cdn.com/content/v1/623820c2d1350755a59b6d22/6108d69f-be70-45ef-afd1-462352dec2f9/Abby+Indi.jpg?format=2500w" alt="Abby and Indi" style="width:100%;height:100%;object-fit:cover;object-position:center;" loading="eager"/>
+    </div>
+    <div class="ss-slide" style="position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;">
+      <img src="https://images.squarespace-cdn.com/content/v1/623820c2d1350755a59b6d22/1709901301387-136FH6TFO78INW4RRDA4/Boys+and+Frank.JPG?format=2500w" alt="Boys and Frank" style="width:100%;height:100%;object-fit:cover;object-position:center;"/>
+    </div>
+    <div class="ss-slide" style="position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;">
+      <img src="https://images.squarespace-cdn.com/content/v1/623820c2d1350755a59b6d22/1658537633222-G5KL4TRJW7ZAJ76O46ED/Lisa+%26+Frank.jpg?format=2500w" alt="Lisa and Frank" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;"/>
+    </div>
+    <div class="ss-slide" style="position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;">
+      <img src="https://images.squarespace-cdn.com/content/v1/623820c2d1350755a59b6d22/1696985813441-JI5NNMI908Q8WU9QDTIG/Group+1.jpg?format=2500w" alt="Group" style="width:100%;height:100%;object-fit:cover;object-position:center;"/>
+    </div>
+    <div class="ss-slide" style="position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;">
+      <img src="https://images.squarespace-cdn.com/content/v1/623820c2d1350755a59b6d22/1778716441063-3OW5KB3PK8JV4RBAPXQ8/20200519_134040.jpg?format=2500w" alt="Session" style="width:100%;height:100%;object-fit:cover;object-position:center;"/>
+    </div>
+    <div class="ss-slide" style="position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;">
+      <img src="https://images.squarespace-cdn.com/content/v1/623820c2d1350755a59b6d22/1657613897118-UYPLEGS2EYBKW3QZS4IL/FB_IMG_1484802553645.jpg?format=2500w" alt="Connection" style="width:100%;height:100%;object-fit:cover;object-position:center;"/>
+    </div>
+    <div class="ss-slide" style="position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;">
+      <img src="https://images.squarespace-cdn.com/content/v1/623820c2d1350755a59b6d22/826816b4-ffeb-40e6-9f04-8d324fb623ea/vqPE6.jpg?format=2500w" alt="Child and foal" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;"/>
+    </div>
+    </div>
+    <div class="ss-slide" style="position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;">
+      <img src="https://images.squarespace-cdn.com/content/v1/623820c2d1350755a59b6d22/1778716456499-JP1T5PA5BALAIQRFF33N/Ollie%252Band%252BMan.jpg?format=2500w" alt="Ollie and Man" style="width:100%;height:100%;object-fit:cover;object-position:center 25%;"/>
+    </div>
+  </div>
+
+  <!-- Dark gradient for text legibility -->
+  <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,7,4,.72) 0%,rgba(10,7,4,.18) 50%,transparent 100%);pointer-events:none;"></div>
+
+  <!-- TEXT OVERLAY -->
+  <div class="hcp" style="position:absolute;bottom:0;left:0;right:0;z-index:5;padding:0 72px 100px;max-width:860px;">
+    <p style="font-size:9px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:20px;">Aotearoa, New Zealand</p>
+    <h1 style="font-family:'Cormorant Garamond',serif;font-size:clamp(44px,6.5vw,86px);font-weight:300;line-height:1.04;color:white;letter-spacing:-.01em;margin-bottom:14px;">Transforming Trauma<br>Into Resilience</h1>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(17px,2vw,24px);font-weight:300;font-style:italic;color:rgba(255,255,255,.68);margin-bottom:44px;">Healing through the horse-human connection.</p>
+    <div class="hero-btns" style="display:flex;gap:14px;flex-wrap:wrap;">
+      <a href="about.html" style="display:inline-flex;align-items:center;padding:15px 40px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);color:white;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;transition:all .3s;backdrop-filter:blur(8px);">Learn More</a>
+      <a href="mission.html" style="display:inline-flex;align-items:center;padding:15px 40px;background:#C4824A;border:1px solid #C4824A;color:white;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;transition:all .3s;">Support Our Mission</a>
+    </div>
+  </div>
+
+  <!-- PREV / NEXT ARROWS -->
+  <button id="ss-prev" aria-label="Previous" style="position:absolute;left:28px;top:50%;transform:translateY(-50%);z-index:10;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:white;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(8px);transition:background .3s;font-size:18px;line-height:1;">&#8592;</button>
+  <button id="ss-next" aria-label="Next" style="position:absolute;right:28px;top:50%;transform:translateY(-50%);z-index:10;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:white;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(8px);transition:background .3s;font-size:18px;line-height:1;">&#8594;</button>
+
+  <!-- DOT BUTTONS -->
+  <div id="ss-dots" style="position:absolute;bottom:36px;right:72px;z-index:10;display:flex;align-items:center;gap:10px;">
+    <button class="ss-dot ss-dot-a" data-i="0" aria-label="Slide 1" style="width:28px;height:3px;border:none;background:white;opacity:1;cursor:pointer;padding:0;transition:all .35s;"></button>
+    <button class="ss-dot" data-i="1" aria-label="Slide 2" style="width:14px;height:3px;border:none;background:white;opacity:.35;cursor:pointer;padding:0;transition:all .35s;"></button>
+    <button class="ss-dot" data-i="2" aria-label="Slide 3" style="width:14px;height:3px;border:none;background:white;opacity:.35;cursor:pointer;padding:0;transition:all .35s;"></button>
+    <button class="ss-dot" data-i="3" aria-label="Slide 4" style="width:14px;height:3px;border:none;background:white;opacity:.35;cursor:pointer;padding:0;transition:all .35s;"></button>
+    <button class="ss-dot" data-i="4" aria-label="Slide 5" style="width:14px;height:3px;border:none;background:white;opacity:.35;cursor:pointer;padding:0;transition:all .35s;"></button>
+    <button class="ss-dot" data-i="5" aria-label="Slide 6" style="width:14px;height:3px;border:none;background:white;opacity:.35;cursor:pointer;padding:0;transition:all .35s;"></button>
+    <button class="ss-dot" data-i="6" aria-label="Slide 7" style="width:14px;height:3px;border:none;background:white;opacity:.35;cursor:pointer;padding:0;transition:all .35s;"></button>
+    <button class="ss-dot" data-i="7" aria-label="Slide 8" style="width:14px;height:3px;border:none;background:white;opacity:.35;cursor:pointer;padding:0;transition:all .35s;"></button>
+
+
+  </div>
+
+  <!-- Progress bar -->
+  <div id="ss-progress" style="position:absolute;bottom:0;left:0;height:2px;background:rgba(255,255,255,.45);width:0%;z-index:10;transition:width linear;"></div>
+
+</section>
+
+<!-- INTRO -->
+<section class="sp" style="background:#FDFAF6;padding:120px 0;">
+  <div class="cw" style="max-width:1200px;margin:0 auto;padding:0 56px;">
+    <div class="tc" style="display:flex;gap:80px;align-items:center;">
+      <div data-reveal style="flex:0 0 46%;position:relative;">
+        <div class="ib" style="position:relative;overflow:hidden;">
+          <img src="https://images.squarespace-cdn.com/content/v1/623820c2d1350755a59b6d22/6108d69f-be70-45ef-afd1-462352dec2f9/Abby+Indi.jpg" alt="Connection between person and horse" style="width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;"/>
+          <!-- Gradient + text overlay -->
+          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.58) 0%,transparent 55%);"></div>
+          <p style="position:absolute;bottom:28px;left:0;right:0;padding:0 28px;font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3vw,34px);font-weight:400;font-style:italic;color:white;line-height:1.4;text-shadow:0 2px 20px rgba(0,0,0,.4);">A living, relational<br>practice.</p>
+        </div>
+      </div>
+      <div data-reveal data-d="1" style="flex:1;min-width:0;padding-top:24px;">
+        <p style="font-size:9px;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:#B07845;margin-bottom:20px;">Who We Are</p>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,3.8vw,50px);font-weight:400;color:#1C1C1A;line-height:1.18;letter-spacing:-.01em;margin-bottom:32px;">Healing where body,<br>spirit, and land meet.</h2>
+        <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;margin-bottom:18px;">We are dedicated to supporting rangatahi Māori, survivors of sexual abuse, and those navigating suicidal ideation through culturally grounded, holistic care. Rooted in tikanga Māori, our work addresses intergenerational trauma by fostering kotahitanga (unity), strengthening whanaungatanga (connection), and honouring whakapapa (genealogy).</p>
+        <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;margin-bottom:40px;">Through equine-supported therapy, systemic family constellation work, and collaboration with clinical professionals, we take a whole-person approach — mind, body, and spirit. Guided by the principles of waiora, we create safe, inclusive spaces for healing, empowering individuals to reconnect with themselves, their communities, and the possibility of a more life-affirming future.</p>
+        <a href="about.html" class="la" style="display:inline-flex;align-items:center;gap:12px;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#B07845;transition:all .3s;">Our Approach →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE SUPPORT -->
+<section class="sp" style="background:#F7F3EE;padding:120px 0;">
+  <div class="cw" style="max-width:1200px;margin:0 auto;padding:0 56px;">
+    <div data-reveal style="text-align:center;margin-bottom:72px;">
+      <p style="font-size:9px;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:#B07845;margin-bottom:18px;">Who We Serve</p>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,52px);font-weight:400;color:#1C1C1A;letter-spacing:-.01em;line-height:1.2;">Those who carry more<br>than they should alone.</h2>
+    </div>
+    <div class="tc" style="display:flex;gap:3px;">
+      <div data-reveal class="ib" style="flex:1;position:relative;min-height:500px;">
+        <img src="https://images.squarespace-cdn.com/content/v1/623820c2d1350755a59b6d22/1725598796040-51VC2VH416UB7TWRJXWW/Hongi.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(15,11,7,.9) 0%,rgba(15,11,7,.1) 55%);"></div>
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:36px 32px;">
+          <p style="font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.88);margin-bottom:12px;">01</p>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;color:white;margin-bottom:12px;line-height:1.2;">Rangatahi Māori</h3>
+          <p style="font-size:13px;color:rgba(255,255,255,.65);line-height:1.65;font-weight:300;">Young people navigating identity, belonging, and the weight of intergenerational experience.</p>
+        </div>
+      </div>
+      <div data-reveal data-d="1" class="ib" style="flex:1;position:relative;min-height:500px;">
+        <img src="https://images.squarespace-cdn.com/content/v1/623820c2d1350755a59b6d22/1709901301387-136FH6TFO78INW4RRDA4/Boys+and+Frank.JPG" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(15,11,7,.9) 0%,rgba(15,11,7,.1) 55%);"></div>
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:36px 32px;">
+          <p style="font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.88);margin-bottom:12px;">02</p>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;color:white;margin-bottom:12px;line-height:1.2;">Survivors of Trauma</h3>
+          <p style="font-size:13px;color:rgba(255,255,255,.65);line-height:1.65;font-weight:300;">Those healing from sexual abuse and trauma, finding safety and restoration through relationship.</p>
+        </div>
+      </div>
+      <div data-reveal data-d="2" class="ib" style="flex:1;position:relative;min-height:500px;">
+        <img src="https://images.squarespace-cdn.com/content/v1/623820c2d1350755a59b6d22/1657842524087-DKR24YR5JFJ21ROFCWZD/20171022_093108+%282%29.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;"/>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(15,11,7,.9) 0%,rgba(15,11,7,.1) 55%);"></div>
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:36px 32px;">
+          <p style="font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.88);margin-bottom:12px;">03</p>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;color:white;margin-bottom:12px;line-height:1.2;">Those in Crisis</h3>
+          <p style="font-size:13px;color:rgba(255,255,255,.65);line-height:1.65;font-weight:300;">Individuals navigating suicidal ideation, guided toward hope and a more life-affirming future.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE (split) -->
+<section style="background:#FDFAF6;">
+  <div class="tc" style="display:flex;align-items:stretch;">
+    <div data-reveal class="cw" style="flex:1;padding:100px 80px 100px 72px;background:#F0EBE3;display:flex;flex-direction:column;justify-content:center;">
+      <p style="font-size:9px;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:#B07845;margin-bottom:20px;">Our Practice</p>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,46px);font-weight:400;color:#1C1C1A;line-height:1.2;letter-spacing:-.01em;margin-bottom:32px;">The medicine circle —<br>where the unseen<br>becomes visible.</h2>
+      <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;margin-bottom:18px;">We work alongside ngā hōiho within a medicine circle — a sacred relational space where what is unseen can be safely revealed. Each horse holds a unique therapeutic presence, representing aspects of connection, truth, strength, vulnerability, and love.</p>
+      <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;margin-bottom:18px;">Without words needing to be spoken, the horses respond to the emotional and relational field of the person present. Where they stand within the circle reflects what is happening beneath the surface — the places of longing, disconnection, or unresolved experience.</p>
+      <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;margin-bottom:28px;">Through this process, we are able to gently and directly access the core relational wounds that may sit within a person — often shaped by lived experience, and at times carried across generations.</p>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:16px;">
+        <li style="display:flex;align-items:flex-start;gap:16px;font-size:14px;color:#5A524A;line-height:1.65;font-weight:300;"><span style="flex-shrink:0;width:22px;height:1px;background:#B07845;margin-top:11px;"></span>Nervous system regulation — feeling safe in the body</li>
+        <li style="display:flex;align-items:flex-start;gap:16px;font-size:14px;color:#5A524A;line-height:1.65;font-weight:300;"><span style="flex-shrink:0;width:22px;height:1px;background:#B07845;margin-top:11px;"></span>Relational repair — experiencing trust, attunement, and connection</li>
+        <li style="display:flex;align-items:flex-start;gap:16px;font-size:14px;color:#5A524A;line-height:1.65;font-weight:300;"><span style="flex-shrink:0;width:22px;height:1px;background:#B07845;margin-top:11px;"></span>Ancestral awareness — recognising patterns carried through whakapapa</li>
+        <li style="display:flex;align-items:flex-start;gap:16px;font-size:14px;color:#5A524A;line-height:1.65;font-weight:300;"><span style="flex-shrink:0;width:22px;height:1px;background:#B07845;margin-top:11px;"></span>Return to self — reconnecting with inherent strength and light</li>
+      </ul>
+    </div>
+    <div style="flex:1;position:relative;min-height:560px;overflow:hidden;">
+      <img src="https://images.squarespace-cdn.com/content/v1/623820c2d1350755a59b6d22/1658537633222-G5KL4TRJW7ZAJ76O46ED/Lisa+%26+Frank.jpg" alt="Person with horse" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;"/>
+    </div>
+  </div>
+</section>
+
+<!-- PULL QUOTE -->
+<section style="position:relative;padding:0;overflow:hidden;min-height:600px;display:flex;flex-direction:column;justify-content:flex-end;">
+  <!-- Background image -->
+  <img src="https://images.squarespace-cdn.com/content/v1/5bee6347e74940c7452998c5/1553629341772-2JCDYR9A53K8ACAO23MT/Tom+lying+down+and+Lisa.jpg?format=2500w" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;"/>
+  <!-- Gentle dark gradient for text readability -->
+  <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.18) 0%,rgba(0,0,0,.42) 50%,rgba(0,0,0,.22) 100%);"></div>
+  <!-- Content -->
+  <div style="position:relative;z-index:2;max-width:960px;margin:0 auto;padding:0 56px 72px;text-align:center;">
+    <div data-reveal>
+      <p id="hq-text" style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,52px);font-weight:500;font-style:italic;color:white;line-height:1.55;margin-bottom:36px;transition:transform .5s cubic-bezier(.22,1,.36,1),text-shadow .5s ease;cursor:default;text-shadow:0 2px 24px rgba(0,0,0,.55),0 1px 4px rgba(0,0,0,.4);letter-spacing:-.01em;">"Healing is not something done to a person — it is something that emerges through relationship. Through kotahitanga with ngā hōiho, the path of healing, self-discovery, and transformation is revealed."</p>
+      <div style="width:40px;height:1px;background:rgba(255,255,255,.45);margin:0 auto 18px;"></div>
+      <p style="font-size:9px;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.5);text-shadow:0 1px 6px rgba(0,0,0,.4);">H.E.A.R.T.S. Charitable Trust</p>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section style="background:#FDFAF6;padding:120px 0;">
+  <div class="cw" style="max-width:1100px;margin:0 auto;padding:0 56px;">
+    <div data-reveal style="text-align:center;margin-bottom:52px;">
+      <p style="font-size:9px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:#B07845;margin-bottom:18px;">Our Story</p>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,52px);font-weight:400;color:#1C1C1A;letter-spacing:-.01em;margin-bottom:20px;">Witness the Connection</h2>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#9B8B7B;max-width:520px;margin:0 auto;line-height:1.6;">See how the horse-human connection creates profound moments of healing and transformation.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr;gap:16px;">
+      <!-- Video 1 -->
+      <a data-reveal data-d="1" href="https://youtu.be/i_tKP0wriWs" target="_blank" rel="noopener" style="display:block;position:relative;width:100%;padding-bottom:56.25%;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.12);cursor:pointer;" onmouseover="this.querySelector('.vplay').style.transform='translate(-50%,-50%) scale(1.08)';this.querySelector('img').style.transform='scale(1.04)'" onmouseout="this.querySelector('.vplay').style.transform='translate(-50%,-50%) scale(1)';this.querySelector('img').style.transform='scale(1)'">
+        <img src="https://img.youtube.com/vi/i_tKP0wriWs/maxresdefault.jpg" alt="Watch our story on YouTube" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s ease;"/>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.5) 0%,rgba(0,0,0,.1) 60%,transparent 100%);"></div>
+        <div class="vplay" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;background:rgba(255,255,255,.92);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,1,.36,1);box-shadow:0 8px 40px rgba(0,0,0,.25);">
+          <div style="width:0;height:0;border-top:13px solid transparent;border-bottom:13px solid transparent;border-left:21px solid #C4824A;margin-left:4px;"></div>
+        </div>
+        <div style="position:absolute;bottom:20px;left:50%;transform:translateX(-50%);white-space:nowrap;">
+          <p style="font-size:9px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.75);">Watch on YouTube</p>
+        </div>
+      </a>
+      <!-- Video 2 -->
+      <a data-reveal data-d="2" href="https://www.youtube.com/watch?v=JitUnbnstB8" target="_blank" rel="noopener" style="display:block;position:relative;width:100%;padding-bottom:56.25%;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.12);cursor:pointer;" onmouseover="this.querySelector('.vplay').style.transform='translate(-50%,-50%) scale(1.08)';this.querySelector('img').style.transform='scale(1.04)'" onmouseout="this.querySelector('.vplay').style.transform='translate(-50%,-50%) scale(1)';this.querySelector('img').style.transform='scale(1)'">
+        <img src="https://img.youtube.com/vi/JitUnbnstB8/maxresdefault.jpg" alt="Watch on YouTube" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s ease;"/>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.5) 0%,rgba(0,0,0,.1) 60%,transparent 100%);"></div>
+        <div class="vplay" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;background:rgba(255,255,255,.92);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,1,.36,1);box-shadow:0 8px 40px rgba(0,0,0,.25);">
+          <div style="width:0;height:0;border-top:13px solid transparent;border-bottom:13px solid transparent;border-left:21px solid #C4824A;margin-left:4px;"></div>
+        </div>
+        <div style="position:absolute;bottom:20px;left:50%;transform:translateX(-50%);white-space:nowrap;">
+          <p style="font-size:9px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.75);">Watch on YouTube</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="sp" style="background:#F7F3EE;padding:120px 0;">
+  <div class="cw" style="max-width:1200px;margin:0 auto;padding:0 56px;">
+    <div data-reveal style="text-align:center;margin-bottom:72px;">
+      <p style="font-size:9px;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:#B07845;margin-bottom:18px;">Our Values</p>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,52px);font-weight:400;color:#1C1C1A;letter-spacing:-.01em;">Guided by what endures.</h2>
+    </div>
+    <div class="tc" style="display:flex;gap:3px;">
+      <div data-reveal style="flex:1;padding:52px 44px;background:white;border:1px solid #EDE4D8;">
+        <p style="font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:#C8B9A8;margin-bottom:24px;">01</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:400;color:#C4824A;margin-bottom:8px;">Kotahitanga</h3>
+        <p style="font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#9B8B7B;margin-bottom:24px;">Unity &amp; Collective Connection</p>
+        <p style="font-size:14px;line-height:1.82;color:#5A524A;font-weight:300;">Healing through shared belonging. We hold space for individuals and communities to reconnect — with themselves, with each other, and with the whenua.</p>
+      </div>
+      <div data-reveal data-d="1" style="flex:1;padding:52px 44px;background:white;border:1px solid #EDE4D8;">
+        <p style="font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:#C8B9A8;margin-bottom:24px;">02</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:400;color:#C4824A;margin-bottom:8px;">Whanaungatanga</h3>
+        <p style="font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#9B8B7B;margin-bottom:24px;">Relationships &amp; Belonging</p>
+        <p style="font-size:14px;line-height:1.82;color:#5A524A;font-weight:300;">Our work centres the relationships that make us whole — human, horse, and the living relational systems that shape us across generations.</p>
+      </div>
+      <div data-reveal data-d="2" style="flex:1;padding:52px 44px;background:white;border:1px solid #EDE4D8;">
+        <p style="font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:#C8B9A8;margin-bottom:24px;">03</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:400;color:#C4824A;margin-bottom:8px;">Manaakitanga</h3>
+        <p style="font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#9B8B7B;margin-bottom:24px;">Care, Respect &amp; Reciprocity</p>
+        <p style="font-size:14px;line-height:1.82;color:#5A524A;font-weight:300;">Every person who enters this space is received with dignity, warmth, and respect. Care is not conditional — it is the ground from which everything grows.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMAGE STRIP -->
+<div class="isp" style="display:flex;height:380px;gap:2px;">
+  <div class="ib" style="flex:1;position:relative;"><img src="https://images.squarespace-cdn.com/content/v1/623820c2d1350755a59b6d22/1710635488960-WQZCOVKKVHZ3LW148C4U/Best+of+Tubby+%26+Keegan.JPG" alt="" style="width:100%;height:100%;object-fit:cover;"/></div>
+  <div class="ib" style="flex:1;position:relative;"><img src="https://images.squarespace-cdn.com/content/v1/623820c2d1350755a59b6d22/1696985813441-JI5NNMI908Q8WU9QDTIG/Group+1.jpg" alt="" style="width:100%;height:100%;object-fit:cover;"/></div>
+  <div class="ib" style="flex:1;position:relative;"><img src="https://images.squarespace-cdn.com/content/v1/623820c2d1350755a59b6d22/1778716441063-3OW5KB3PK8JV4RBAPXQ8/20200519_134040.jpg" alt="" style="width:100%;height:100%;object-fit:cover;"/></div>
+  <div class="ib" style="flex:1;position:relative;"><img src="https://images.squarespace-cdn.com/content/v1/623820c2d1350755a59b6d22/1657613563028-GS2ACFU9XJ65NOGF27AH/2108+Boy+%26+Olli.jpg" alt="" style="width:100%;height:100%;object-fit:cover;"/></div>
+</div>
+
+<!-- TESTIMONIALS STRIP -->
+<section style="background:#FDFAF6;padding:120px 0;">
+  <div class="cw" style="max-width:1200px;margin:0 auto;padding:0 56px;">
+    <div data-reveal style="text-align:center;margin-bottom:72px;">
+      <p style="font-size:9px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:#B07845;margin-bottom:18px;">Testimonials</p>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,50px);font-weight:400;color:#1C1C1A;letter-spacing:-.01em;">Words from those we've walked alongside.</h2>
+    </div>
+    <div class="tc" style="display:flex;gap:3px;">
+      <div data-reveal style="flex:1;background:white;padding:52px 44px;border:1px solid #EDE4D8;display:flex;flex-direction:column;">
+        <span style="font-family:'Cormorant Garamond',serif;font-size:64px;line-height:.6;color:#EDE4D8;margin-bottom:20px;">"</span>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#3A3530;line-height:1.72;font-weight:400;flex:1;margin-bottom:28px;">They do this in a calm and gentle way, giving the clients an experience of their inner world without imposing their own views or issues upon them.</p>
+        <div style="width:28px;height:1px;background:#C4824A;margin-bottom:14px;"></div>
+        <p style="font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#9B8B7B;">Child Psychiatrist · Lofoten Hospital, Norway</p>
+      </div>
+      <div data-reveal data-d="1" style="flex:1;background:#F0EBE3;padding:52px 44px;border:1px solid #EDE4D8;display:flex;flex-direction:column;">
+        <span style="font-family:'Cormorant Garamond',serif;font-size:64px;line-height:.6;color:#D9CFC3;margin-bottom:20px;">"</span>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#3A3530;line-height:1.72;font-weight:400;flex:1;margin-bottom:28px;">What Jenny and her team provide in the healing field is phenomenal. They provide a space of no judgement, so one is able to unearth whatever is ready to be released and healed in that moment.</p>
+        <div style="width:28px;height:1px;background:#C4824A;margin-bottom:14px;"></div>
+        <p style="font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#9B8B7B;">Workshop Participant</p>
+      </div>
+      <div data-reveal data-d="2" style="flex:1;background:white;padding:52px 44px;border:1px solid #EDE4D8;display:flex;flex-direction:column;">
+        <span style="font-family:'Cormorant Garamond',serif;font-size:64px;line-height:.6;color:#EDE4D8;margin-bottom:20px;">"</span>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic;color:#3A3530;line-height:1.6;font-weight:400;flex:1;margin-bottom:28px;">I was able to cry.<br>I was able to let go.<br>I was able to heal.</p>
+        <div style="width:28px;height:1px;background:#C4824A;margin-bottom:14px;"></div>
+        <p style="font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#9B8B7B;">Social Worker · The Netherlands</p>
+      </div>
+    </div>
+    <div data-reveal style="text-align:center;margin-top:52px;">
+      <a href="testimonials.html" style="display:inline-flex;align-items:center;gap:10px;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#B07845;transition:all .3s;">Read More Stories →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="sp" style="background:#EDE4D8;padding:120px 0;text-align:center;">
+  <div class="cw" style="max-width:660px;margin:0 auto;padding:0 56px;">
+    <div data-reveal>
+      <p style="font-size:9px;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:#9B8B7B;margin-bottom:20px;">Connect With Us</p>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,64px);font-weight:400;color:#1C1C1A;line-height:1.1;letter-spacing:-.01em;margin-bottom:14px;">Let's Work Together</h2>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;color:#9B8B7B;margin-bottom:36px;">Kia mahi tahi tātou</p>
+      <p style="font-size:15px;line-height:1.82;color:#5A524A;font-weight:300;margin-bottom:48px;">Whether you're seeking healing, referring someone, or looking to collaborate — we would love to hear from you.</p>
+      <a href="#" class="btn-dk" style="display:inline-flex;align-items:center;padding:18px 56px;background:#C4824A;color:white;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;transition:background .3s;">Begin the Conversation</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section style="background:#FDFAF6;padding:120px 0;">
+  <div class="cw" style="max-width:1100px;margin:0 auto;padding:0 56px;">
+    <div class="tc" style="display:flex;gap:80px;align-items:flex-start;">
+      <div data-reveal style="flex:1;">
+        <p style="font-size:9px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:#B07845;margin-bottom:20px;">Whakapā mai</p>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,5vw,56px);font-weight:300;color:#1C1C1A;line-height:1.1;letter-spacing:-.01em;margin-bottom:24px;">Get in Touch</h2>
+        <p style="font-size:15px;line-height:1.88;color:#5A524A;font-weight:300;margin-bottom:40px;">Whether you are seeking support for yourself, a referral for a client, or are interested in our programs and workshops, we would love to hear from you. We respond to all enquiries personally.</p>
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div style="width:40px;height:40px;border:1px solid #EDE4D8;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <span style="font-size:16px;">✉</span>
+            </div>
+            <div>
+              <p style="font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#9B8B7B;margin-bottom:3px;">Email</p>
+              <a href="mailto:horsesensetrust@gmail.com" style="font-size:15px;color:#1C1C1A;font-weight:400;">horsesensetrust@gmail.com</a>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div style="width:40px;height:40px;border:1px solid #EDE4D8;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <span style="font-size:16px;">📍</span>
+            </div>
+            <div>
+              <p style="font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#9B8B7B;margin-bottom:3px;">Location</p>
+              <p style="font-size:15px;color:#1C1C1A;font-weight:400;">Kāpiti Coast, Aotearoa New Zealand</p>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div style="width:40px;height:40px;border:1px solid #EDE4D8;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <span style="font-size:16px;">♡</span>
+            </div>
+            <div>
+              <p style="font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#9B8B7B;margin-bottom:3px;">Registered Charity</p>
+              <p style="font-size:15px;color:#1C1C1A;font-weight:400;">CC51224 · Charities Act 2005</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-reveal data-d="1" style="flex:1;background:white;padding:52px 48px;border:1px solid #EDE4D8;">
+        <p style="font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#9B8B7B;margin-bottom:28px;">Send an Enquiry</p>
+        <form action="mailto:horsesensetrust@gmail.com" method="get" enctype="text/plain" style="display:flex;flex-direction:column;gap:18px;">
+          <div style="display:flex;flex-direction:column;gap:0px;">
+            <label style="font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#9B8B7B;">Your Name</label>
+            <input type="text" name="name" placeholder="Jenny Smith" style="border:1px solid #EDE4D8;background:#FDFAF6;padding:14px 16px;font-size:14px;font-family:'Manrope',sans-serif;color:#1C1C1A;outline:none;transition:border-color .2s;" onfocus="this.style.borderColor='#FFC30B'" onblur="this.style.borderColor='#EDE4D8'"/>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0px;">
+            <label style="font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#9B8B7B;">Email Address</label>
+            <input type="email" name="email" placeholder="you@example.com" style="border:1px solid #EDE4D8;background:#FDFAF6;padding:14px 16px;font-size:14px;font-family:'Manrope',sans-serif;color:#1C1C1A;outline:none;transition:border-color .2s;" onfocus="this.style.borderColor='#FFC30B'" onblur="this.style.borderColor='#EDE4D8'"/>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0px;">
+            <label style="font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#9B8B7B;">How can we help?</label>
+            <select name="subject" style="border:1px solid #EDE4D8;background:#FDFAF6;padding:14px 16px;font-size:14px;font-family:'Manrope',sans-serif;color:#1C1C1A;outline:none;appearance:none;transition:border-color .2s;" onfocus="this.style.borderColor='#FFC30B'" onblur="this.style.borderColor='#EDE4D8'">
+              <option value="">Select an option…</option>
+              <option>Therapy Sessions</option>
+              <option>Workshops &amp; Retreats</option>
+              <option>Team Building</option>
+              <option>Professional Training / Supervision</option>
+              <option>Volunteering</option>
+              <option>Koha / Donation</option>
+              <option>General Enquiry</option>
+            </select>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0px;">
+            <label style="font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#9B8B7B;">Message</label>
+            <textarea name="body" rows="4" placeholder="Tell us a little about yourself and what you are looking for…" style="border:1px solid #EDE4D8;background:#FDFAF6;padding:14px 16px;font-size:14px;font-family:'Manrope',sans-serif;color:#1C1C1A;outline:none;resize:vertical;transition:border-color .2s;" onfocus="this.style.borderColor='#FFC30B'" onblur="this.style.borderColor='#EDE4D8'"></textarea>
+          </div>
+          <button type="submit" class="btn-dk" style="background:#C4824A;color:white;border:none;padding:16px 36px;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;font-family:'Manrope',sans-serif;transition:background .2s;text-align:center;">Send Enquiry</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#3D5A72;padding:80px 0 48px;">
+  <div class="cw" style="max-width:1200px;margin:0 auto;padding:0 56px;">
+    <div class="ftc" style="display:flex;gap:72px;padding-bottom:60px;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:40px;">
+      <div style="flex:1.5;">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:white;letter-spacing:.06em;margin-bottom:6px;">H.E.A.R.T.S.</h3>
+        <p style="font-size:8px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.88);margin-bottom:24px;">Charitable Trust · Aotearoa New Zealand</p>
+        <p style="font-size:13px;line-height:1.82;color:rgba(255,255,255,.85);font-weight:300;max-width:300px;">Empowering the community through horses, using Māori customs, to enhance the well-being of those seeking wellness — through manaakitanga and whanaungatanga.</p>
+      </div>
+      <div style="flex:1;">
+        <p style="font-size:9px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:24px;">Navigation</p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:14px;">
+          <li><a href="index.html" style="font-size:15px;color:white;font-weight:300;transition:color .3s;">Nau mai haere mai, Welcome</a></li>
+          <li><a href="team.html" style="font-size:15px;color:white;font-weight:300;transition:color .3s;">Our Team</a></li>
+          <li><a href="mission.html" style="font-size:15px;color:white;font-weight:300;transition:color .3s;">Our Mission</a></li>
+          <li><a href="about.html" style="font-size:15px;color:white;font-weight:300;transition:color .3s;">About</a></li>
+          <li><a href="services.html" style="font-size:15px;color:white;font-weight:300;transition:color .3s;">Services</a></li>
+        </ul>
+      </div>
+      <div style="flex:1;">
+        <p style="font-size:9px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:24px;">Our Values</p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:16px;">
+          <li><span style="font-family:'Cormorant Garamond',serif;font-size:17px;color:rgba(255,255,255,.88);">Kotahitanga</span></li>
+          <li><span style="font-family:'Cormorant Garamond',serif;font-size:17px;color:rgba(255,255,255,.88);">Whanaungatanga</span></li>
+          <li><span style="font-family:'Cormorant Garamond',serif;font-size:17px;color:rgba(255,255,255,.88);">Manaakitanga</span></li>
+          <li><span style="font-family:'Cormorant Garamond',serif;font-size:17px;color:rgba(255,255,255,.88);">Waiora</span></li>
+        </ul>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+      <p style="font-size:13px;color:rgba(255,255,255,.75);font-weight:300;">© 2024 H.E.A.R.T.S. Charitable Trust. All rights reserved.</p>
+    <div style="display:flex;gap:20px;margin-top:8px;flex-wrap:wrap;">
+      <a href="privacy.html" style="font-size:11px;color:rgba(255,255,255,.88);font-weight:300;">Privacy Statement</a>
+      <a href="terms.html" style="font-size:11px;color:rgba(255,255,255,.88);font-weight:300;">Terms &amp; Conditions</a>
+    </div>
+      <p style="font-size:11px;color:rgba(255,255,255,.75);font-style:italic;font-family:'Cormorant Garamond',serif;">Aotearoa New Zealand</p>
+    </div>
+  </div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    // Quote hover: enlarge + white glow
+    const hq = document.getElementById('hq-text');
+    if (hq) {
+      hq.addEventListener('mouseenter', () => {
+        hq.style.transform = 'scale(1.03)';
+        hq.style.color = 'rgba(255,255,255,1)';
+        hq.style.textShadow = '0 0 40px rgba(255,255,255,.35), 0 0 80px rgba(255,255,255,.15)';
+      });
+      hq.addEventListener('mouseleave', () => {
+        hq.style.transform = 'scale(1)';
+        hq.style.color = 'rgba(255,255,255,.88)';
+        hq.style.textShadow = 'none';
+      });
+    }
+    // --- NAV scroll behaviour ---
+    const nav = document.getElementById('hn-nav');
+    const onS = () => nav && nav.classList.toggle('nav-s', window.scrollY > 50);
+    window.addEventListener('scroll', onS, {passive: true}); onS();
+
+    // --- Scroll-reveal ---
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) { e.target.setAttribute('data-vis', ''); io.unobserve(e.target); } });
+    }, {threshold: 0.08, rootMargin: '0px 0px -40px 0px'});
+    document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+
+    // --- Mobile menu ---
+    const burger = document.getElementById('hn-burger');
+    const mm = document.getElementById('hn-mm');
+    if (burger && mm) {
+      const toggle = open => { mm.classList.toggle('open', open); document.body.style.overflow = open ? 'hidden' : ''; };
+      burger.addEventListener('click', () => toggle(!mm.classList.contains('open')));
+      const cl = document.getElementById('hn-close');
+      if (cl) cl.addEventListener('click', () => toggle(false));
+      mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+    }
+
+    // --- Slideshow ---
+    const DURATION = 5000;
+    const slides = Array.from(document.querySelectorAll('.ss-slide'));
+    const dots   = Array.from(document.querySelectorAll('.ss-dot'));
+    const prog   = document.getElementById('ss-progress');
+    const prev   = document.getElementById('ss-prev');
+    const next   = document.getElementById('ss-next');
+    let cur = 0, timer = null, progTimer = null, startAt = null;
+
+    const goTo = idx => {
+      slides[cur].style.opacity = '0';
+      dots[cur].style.opacity   = '.35';
+      dots[cur].style.width     = '14px';
+      cur = (idx + slides.length) % slides.length;
+      slides[cur].style.opacity = '1';
+      dots[cur].style.opacity   = '1';
+      dots[cur].style.width     = '28px';
+      startProgress();
+    };
+
+    const startProgress = () => {
+      if (progTimer) clearInterval(progTimer);
+      if (timer) clearTimeout(timer);
+      if (prog) { prog.style.transition = 'none'; prog.style.width = '0%'; }
+      startAt = Date.now();
+      // Animate progress bar
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (prog) { prog.style.transition = `width ${DURATION}ms linear`; prog.style.width = '100%'; }
+        });
+      });
+      timer = setTimeout(() => goTo(cur + 1), DURATION);
+    };
+
+    dots.forEach(d => d.addEventListener('click', () => goTo(+d.dataset.i)));
+    if (prev) prev.addEventListener('click', () => goTo(cur - 1));
+    if (next) next.addEventListener('click', () => goTo(cur + 1));
+
+    // Pause on hover
+    const hero = document.getElementById('hero-ss');
+    if (hero) {
+      hero.addEventListener('mouseenter', () => {
+        if (timer) clearTimeout(timer);
+        if (prog) prog.style.transition = 'none';
+      });
+      hero.addEventListener('mouseleave', () => startProgress());
+    }
+
+    startProgress();
+
+    // Arrow hover states
+    [prev, next].forEach(btn => {
+      if (!btn) return;
+      btn.addEventListener('mouseenter', () => btn.style.background = 'rgba(255,255,255,.26)');
+      btn.addEventListener('mouseleave', () => btn.style.background = 'rgba(255,255,255,.12)');
+    });
+
+    this._c = () => {
+      window.removeEventListener('scroll', onS);
+      if (timer) clearTimeout(timer);
+      document.body.style.overflow = '';
+    };
+  }
+  componentWillUnmount() { this._c && this._c(); }
+}
+</script>
+</body>
+</html>
